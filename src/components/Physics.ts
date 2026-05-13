@@ -164,7 +164,7 @@ export class Physics<TGameStartr extends FullScreenPokemon> extends GameStartrPh
         thing.numquads = 0;
         thing.movement = undefined;
 
-        this.gameStarter.timeHandler.cancelAllCycles(thing);
+        this.gameStarter.classCycler.cancelAllCycles(thing);
         this.gameStarter.modAttacher.fireEvent(this.gameStarter.mods.eventNames.onKillNormal, thing);
         this.gameStarter.groupHolder.removeFromGroup(thing, thing.groupType);
     }

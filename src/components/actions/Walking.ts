@@ -151,7 +151,7 @@ export class Walking<TGameStartr extends FullScreenPokemon> extends GeneralCompo
         thing.walking = false;
 
         this.gameStarter.graphics.removeClasses(thing, "walking", "standing");
-        this.gameStarter.timeHandler.cancelClassCycle(thing, "walking");
+        this.gameStarter.classCycler.cancelClassCycle(thing, "walking");
 
         if (thing.walkingFlipping) {
             this.gameStarter.timeHandler.cancelEvent(thing.walkingFlipping);
@@ -235,7 +235,7 @@ export class Walking<TGameStartr extends FullScreenPokemon> extends GeneralCompo
 
         this.gameStarter.timeHandler.addEvent(
             (): void => {
-                this.gameStarter.timeHandler.addClassCycle(
+                this.gameStarter.classCycler.addClassCycle(
                     thing,
                     ["walking", "standing"],
                     "walking",
