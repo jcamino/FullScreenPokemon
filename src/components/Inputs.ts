@@ -253,7 +253,7 @@ export class Inputs<TGameStartr extends FullScreenPokemon> extends GeneralCompon
      * @param event   The original user-caused Event.
      */
     public async keyDownMute(_thing: ICharacter, event?: Event): Promise<void> {
-        await this.gameStarter.audioPlayer.setMuted(this.gameStarter.audioPlayer.getMuted());
+        await this.gameStarter.audioPlayer.setMuted(!this.gameStarter.audioPlayer.getMuted());
         this.gameStarter.modAttacher.fireEvent(this.gameStarter.mods.eventNames.onKeyDownMute);
 
         if (event && event.preventDefault) {
@@ -354,7 +354,7 @@ export class Inputs<TGameStartr extends FullScreenPokemon> extends GeneralCompon
         this.gameStarter.modAttacher.fireEvent(this.gameStarter.mods.eventNames.onKeyUpUp);
 
         if (thing.player) {
-            (thing as IPlayer).keys[0] = false;
+            (thing as IPlayer).keys[Direction.Top] = false;
         }
 
         if (thing.nextDirection === Direction.Top) {
@@ -379,7 +379,7 @@ export class Inputs<TGameStartr extends FullScreenPokemon> extends GeneralCompon
         this.gameStarter.modAttacher.fireEvent(this.gameStarter.mods.eventNames.onKeyUpDown);
 
         if (thing.player) {
-            (thing as IPlayer).keys[2] = false;
+            (thing as IPlayer).keys[Direction.Bottom] = false;
         }
 
         if (thing.nextDirection === Direction.Bottom) {

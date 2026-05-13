@@ -340,7 +340,7 @@ export class Equations<TGameStartr extends FullScreenPokemon> extends GeneralCom
         // 6. Calculate f.
         const f: number = Math.max(
             Math.min(
-                (pokemon.statistics.health.normal * 255 * 4) | 0 / (pokemon.statistics.health.current * ball.rate) | 0,
+                ((pokemon.statistics.health.normal * 255 * 4) / (pokemon.statistics.health.current * ball.rate)) | 0,
                 255),
             1);
 
@@ -374,7 +374,7 @@ export class Equations<TGameStartr extends FullScreenPokemon> extends GeneralCom
         //    * 5 if it is paralyzed, poisoned, or burned.
         const f: number = Math.max(
             Math.min(
-                (pokemon.statistics.health.normal * 255 * 4) | 0 / (pokemon.statistics.health.normal * ball.rate) | 0,
+                ((pokemon.statistics.health.normal * 255 * 4) / (pokemon.statistics.health.current * ball.rate)) | 0,
                 255),
             1);
         const x: number = d * f / 255 + this.gameStarter.constants.statuses.shaking[pokemon.status || "normal"];
