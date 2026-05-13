@@ -43,7 +43,7 @@ export class Cycling<TGameStartr extends FullScreenPokemon> extends GeneralCompo
 
         this.gameStarter.graphics.removeClass(thing, "cycling");
         this.gameStarter.saves.popStateHistory(thing, "speed");
-        this.gameStarter.timeHandler.cancelClassCycle(thing, "cycling");
+        this.gameStarter.classCycler.cancelClassCycle(thing, "cycling");
 
         this.gameStarter.menus.displayMessage("%%%%%%%PLAYER%%%%%%% got off the bicycle.");
     }

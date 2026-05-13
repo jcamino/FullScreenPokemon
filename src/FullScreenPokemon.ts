@@ -2,6 +2,7 @@ import { AreaSpawnr } from "areaspawnr";
 import { AudioPlayr } from "audioplayr";
 import { component } from "babyioc";
 import { BattleMovr } from "battlemovr";
+import { ClassCyclr } from "classcyclr";
 import { FlagSwappr, IFlagSwapprSettings } from "flagswappr";
 import { GamesRunnr } from "gamesrunnr";
 import { GameStartr, IComponentSettings, IGameStartrConstructorSettings, IGameStartrSettings } from "gamestartr";
@@ -49,6 +50,7 @@ import { Utilities } from "./components/Utilities";
 import { createAreaSpawner } from "./creators/createAreaSpawner";
 import { createAudioPlayer } from "./creators/createAudioPlayer";
 import { createBattleMover } from "./creators/createBattleMover";
+import { createClassCycler } from "./creators/createClassCycler";
 import { createFlagSwapper, IFlags } from "./creators/createFlagSwapper";
 import { createGamesRunner } from "./creators/createGamesRunner";
 import { createGroupHolder, IGroups } from "./creators/createGroupHolder";
@@ -123,6 +125,12 @@ export class FullScreenPokemon extends GameStartr {
      */
     @component(createBattleMover)
     public readonly battleMover: BattleMovr;
+
+    /**
+     * Cycles through class names on Things using TimeHandlr events.
+     */
+    @component(createClassCycler)
+    public readonly classCycler: ClassCyclr;
 
     /**
      * Gates flags behind generational gaps.
@@ -345,6 +353,15 @@ export class FullScreenPokemon extends GameStartr {
      */
     @component(Physics)
     public readonly physics: Physics<this>;
+
+    /**
+     * Removes Things from the game. Aliased onto `physics` because newer
+     * `menugraphr` looks for `eightBitter.death.killNormal` rather than the
+     * `physics.killNormal` that this codebase has historically exposed.
+     */
+    public get death(): Physics<this> {
+        return this.physics;
+    }
 
     /**
      * Saves and load game data.

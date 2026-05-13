@@ -127,7 +127,7 @@ export class Actions<TGameStartr extends FullScreenPokemon> extends GeneralCompo
      */
     public animatePlayerDialogFreeze(thing: IPlayer): void {
         this.walking.animateCharacterPreventWalking(thing);
-        this.gameStarter.timeHandler.cancelClassCycle(thing, "walking");
+        this.gameStarter.classCycler.cancelClassCycle(thing, "walking");
 
         if (thing.walkingFlipping) {
             this.gameStarter.timeHandler.cancelEvent(thing.walkingFlipping);
